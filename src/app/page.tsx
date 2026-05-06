@@ -2,15 +2,16 @@
 
 import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 import ReactLenis from "lenis/react";
-import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
-import FaqSplitMedia from '@/components/sections/faq/FaqSplitMedia';
-import FeatureCardMedia from '@/components/sections/feature/FeatureCardMedia';
-import FooterBaseReveal from '@/components/sections/footer/FooterBaseReveal';
-import HeroLogoBillboard from '@/components/sections/hero/HeroLogoBillboard';
-import MetricCardFourteen from '@/components/sections/metrics/MetricCardFourteen';
-import NavbarLayoutFloatingOverlay from '@/components/navbar/NavbarLayoutFloatingOverlay/NavbarLayoutFloatingOverlay';
-import ProductCardTwo from '@/components/sections/product/ProductCardTwo';
-import TestimonialCardSix from '@/components/sections/testimonial/TestimonialCardSix';
+import ContactSplit from '@/components/sections/contact/ContactSplit';
+import FaqBase from '@/components/sections/faq/FaqBase';
+import FeatureHoverPattern from '@/components/sections/feature/featureHoverPattern/FeatureHoverPattern';
+import FooterLogoEmphasis from '@/components/sections/footer/FooterLogoEmphasis';
+import HeroBillboardCarousel from '@/components/sections/hero/HeroBillboardCarousel';
+import MetricCardEleven from '@/components/sections/metrics/MetricCardEleven';
+import NavbarStyleFullscreen from '@/components/navbar/NavbarStyleFullscreen/NavbarStyleFullscreen';
+import ProductCardFour from '@/components/sections/product/ProductCardFour';
+import TestimonialCardThirteen from '@/components/sections/testimonial/TestimonialCardThirteen';
+import { Zap, Target, ShieldCheck, Headphones } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -27,135 +28,115 @@ export default function LandingPage() {
         headingFontWeight="light"
     >
       <ReactLenis root>
-  <div id="nav" data-section="nav">
-      <NavbarLayoutFloatingOverlay
-      navItems={[
-        { name: "Features", id: "#features" },
-        { name: "Solutions", id: "#products" },
-        { name: "Metrics", id: "#metrics" },
-        { name: "Contact", id: "#contact" },
-      ]}
-      brandName="NexusAI"
-    />
-  </div>
+        <div id="nav" data-section="nav">
+          <NavbarStyleFullscreen
+            navItems={[
+              { name: "Features", id: "#features" },
+              { name: "Products", id: "#products" },
+              { name: "Testimonials", id: "#testimonials" },
+              { name: "Contact", id: "#contact" },
+            ]}
+            brandName="SonicWave"
+          />
+        </div>
 
-  <div id="hero" data-section="hero">
-      <HeroLogoBillboard
-      background={{ variant: "gradient-bars" }}
-      logoText="NexusAI"
-      description="Unlock the next generation of artificial intelligence. Empowering enterprises with predictive analytics and adaptive machine learning solutions built for tomorrow."
-      buttons={[
-        { text: "Get Started", href: "#contact" },
-        { text: "Explore Features", href: "#features" },
-      ]}
-      imageSrc="http://img.b2bpic.net/free-photo/3d-render-abstract-futuristic-with-low-poly-design-with-connecting-lines-dots_1048-12728.jpg"
-      imageAlt="ai dashboard technology interface dark"
-      mediaAnimation="blur-reveal"
-    />
-  </div>
+        <div id="hero" data-section="hero">
+          <HeroBillboardCarousel
+            background={{ variant: "sparkles-gradient" }}
+            title="SonicWave Elite Earbuds"
+            description="Experience the pinnacle of audio engineering. Crystal clear sound, adaptive noise cancellation, and all-day comfort in every note."
+            buttons={[{ text: "Shop Collection", href: "#products" }]}
+            mediaItems={[{ imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png", imageAlt: "SonicWave Elite Earbuds" }]}
+          />
+        </div>
 
-  <div id="features" data-section="features">
-      <FeatureCardMedia
-      animationType="slide-up"
-      textboxLayout="split"
-      useInvertedBackground={false}
-      features={[
-        { id: "f1", title: "Adaptive Neural Networks", description: "Self-optimizing models that learn from your unique data patterns in real-time.", tag: "Core", imageSrc: "http://img.b2bpic.net/free-photo/global-communication-phone-wallpaper-business-network-design_53876-160272.jpg" },
-        { id: "f2", title: "Predictive Intelligence", description: "Anticipate market shifts with high-precision forecasting powered by deep learning.", tag: "Insight", imageSrc: "http://img.b2bpic.net/free-photo/technology-polygonal-blue-background-abstract-low-poly-connected-with-dots-lines_90220-494.jpg" },
-        { id: "f3", title: "Intelligent Automation", description: "Streamline complex operations with autonomous systems that manage routine processes.", tag: "Workflow", imageSrc: "http://img.b2bpic.net/free-photo/robotic-arm-interacting-with-logistics-data-interface_23-2152005499.jpg" },
-      ]}
-      title="Engineered for Growth"
-      description="Our platform integrates seamlessly into your infrastructure, driving intelligent automation across every workflow."
-    />
-  </div>
+        <div id="features" data-section="features">
+          <FeatureHoverPattern
+            animationType="blur-reveal"
+            textboxLayout="split"
+            useInvertedBackground={false}
+            title="Designed for Perfection"
+            description="Next-generation hardware delivering an unmatched listening experience."
+            features={[
+              { icon: Zap, title: "Active Noise Cancellation", description: "Block out the world with advanced ANC that adapts to your environment." },
+              { icon: Target, title: "Precision Drivers", description: "Custom 10mm drivers tuned for studio-quality highs and rich, deep lows." },
+              { icon: ShieldCheck, title: "IPX7 Water Resistance", description: "Built to endure your most intense workouts in any weather condition." },
+            ]}
+          />
+        </div>
 
-  <div id="products" data-section="products">
-      <ProductCardTwo
-      animationType="scale-rotate"
-      textboxLayout="default"
-      gridVariant="three-columns-all-equal-width"
-      useInvertedBackground={true}
-      products={[
-        { id: "p1", brand: "Nexus", name: "Enterprise Data Hub", price: "Custom", rating: 5, reviewCount: "120+", imageSrc: "http://img.b2bpic.net/free-photo/business-graphs-figures-laptop-left-open-desk-empty-office_482257-84546.jpg" },
-        { id: "p2", brand: "Nexus", name: "Predictive Suite", price: "Custom", rating: 5, reviewCount: "85+", imageSrc: "http://img.b2bpic.net/free-photo/representation-user-experience-interface-design_23-2150169842.jpg" },
-        { id: "p3", brand: "Nexus", name: "Voice Dynamics NLP", price: "Custom", rating: 5, reviewCount: "92+", imageSrc: "http://img.b2bpic.net/free-photo/voice-assistant-technology-with-scientist-holding-transparent-tablet-digital-remix_53876-124690.jpg" },
-      ]}
-      title="Core AI Solutions"
-      description="Powerful tools designed to scale your enterprise productivity and analytical prowess."
-    />
-  </div>
+        <div id="products" data-section="products">
+          <ProductCardFour
+            gridVariant="one-large-left-three-stacked-right"
+            animationType="slide-up"
+            textboxLayout="split"
+            useInvertedBackground={true}
+            title="Choose Your Sound"
+            description="Explore our flagship lineup built for audiophiles and active lifestyles alike."
+            products={[
+              { id: "p1", name: "Elite Pro", price: "$299", variant: "Matte Black", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+              { id: "p2", name: "Sport Edition", price: "$199", variant: "Electric Blue", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+              { id: "p3", name: "Classic", price: "$149", variant: "Frost White", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+            ]}
+          />
+        </div>
 
-  <div id="metrics" data-section="metrics">
-      <MetricCardFourteen
-      useInvertedBackground={false}
-      title="Quantifiable Innovation"
-      tag="Performance"
-      metrics={[
-        { id: "m1", value: "99.8%", description: "Model Prediction Accuracy" },
-        { id: "m2", value: "24/7", description: "Continuous Learning Engine" },
-        { id: "m3", value: "400ms", description: "Average Query Response" },
-      ]}
-      metricsAnimation="blur-reveal"
-    />
-  </div>
+        <div id="metrics" data-section="metrics">
+          <MetricCardEleven
+            animationType="blur-reveal"
+            title="Proven Quality"
+            description="Performance metrics that define the SonicWave standard."
+            metrics={[
+              { id: "m1", value: "48h", title: "Battery Life", description: "Total playback time with charging case.", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+              { id: "m2", value: "30dB", title: "Noise Reduction", description: "Advanced ANC performance level.", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+            ]}
+          />
+        </div>
 
-  <div id="testimonials" data-section="testimonials">
-      <TestimonialCardSix
-      animationType="slide-up"
-      textboxLayout="split"
-      useInvertedBackground={true}
-      testimonials={[
-        { id: "1", name: "Sarah Chen", handle: "CEO, TechCorp", testimonial: "NexusAI transformed our operations. Their predictive analytics are unmatched in the current market.", imageSrc: "http://img.b2bpic.net/free-photo/closeup-confident-adult-business-leader_1262-4819.jpg" },
-        { id: "2", name: "Marcus Thorne", handle: "CTO, InnovateLab", testimonial: "The adaptive learning engine is nothing short of revolutionary. A true partner in innovation.", imageSrc: "http://img.b2bpic.net/free-photo/businesswoman-using-smartphone-while-making-notes_23-2147876625.jpg" },
-      ]}
-      title="Trusted by Visionaries"
-      description="See why industry leaders choose NexusAI to power their digital transformation."
-    />
-  </div>
+        <div id="testimonials" data-section="testimonials">
+          <TestimonialCardThirteen
+            animationType="slide-up"
+            textboxLayout="split"
+            useInvertedBackground={true}
+            showRating={true}
+            title="Loved by Users"
+            testimonials={[
+              { id: "t1", name: "Alex R.", handle: "@audio_enthusiast", testimonial: "The clarity of these earbuds is unlike anything I've tried in this price range.", rating: 5, imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
+            ]}
+          />
+        </div>
 
-  <div id="faq" data-section="faq">
-      <FaqSplitMedia
-      className="border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.1)] rounded-3xl p-8 backdrop-blur-xl bg-white/5"
-      textboxLayout="split"
-      useInvertedBackground={false}
-      faqs={[
-        { id: "q1", title: "Is NexusAI compatible with legacy systems?", content: "Yes, our API and integration layer are built to communicate seamlessly with existing enterprise software." },
-        { id: "q2", title: "How does data security work?", content: "We employ military-grade encryption and isolated model training to ensure your data stays private and compliant." },
-      ]}
-      imageSrc="http://img.b2bpic.net/free-photo/3d-plexus-background-with-low-poly_1048-12443.jpg"
-      title="Frequently Asked Questions"
-      description="Have questions about our AI platform? Find answers to commonly asked queries below."
-      faqsAnimation="blur-reveal"
-      mediaAnimation="blur-reveal"
-    />
-  </div>
+        <div id="faq" data-section="faq">
+          <FaqBase
+            textboxLayout="split"
+            useInvertedBackground={false}
+            faqsAnimation="slide-up"
+            title="Need Help?"
+            description="Find answers to frequently asked questions about SonicWave products."
+            faqs={[
+              { id: "q1", title: "Are these compatible with all phones?", content: "Yes, SonicWave earbuds work seamlessly with iOS, Android, and Bluetooth-enabled devices." },
+            ]}
+          />
+        </div>
 
-  <div id="contact" data-section="contact">
-      <ContactSplitForm
-      className="border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.1)] rounded-3xl p-8 backdrop-blur-xl bg-white/5"
-      useInvertedBackground={true}
-      title="Partner with NexusAI"
-      description="Ready to scale your intelligence infrastructure? Connect with our team to start your journey."
-      inputs={[
-        { name: "name", type: "text", placeholder: "Full Name", required: true },
-        { name: "email", type: "email", placeholder: "Business Email", required: true },
-      ]}
-      textarea={{ name: "message", placeholder: "Tell us about your AI project requirements...", rows: 4, required: true }}
-      imageSrc="http://img.b2bpic.net/free-photo/server-cabinets-preserving-critical-datasets-required-artificial-intelligence_482257-124539.jpg"
-    />
-  </div>
+        <div id="contact" data-section="contact">
+          <ContactSplit
+            title="Join the SonicWave Club"
+            description="Get exclusive early access to product launches and special offers."
+            background={{ variant: "gradient-bars" }}
+            useInvertedBackground={true}
+          />
+        </div>
 
-  <div id="footer" data-section="footer">
-      <FooterBaseReveal
-      className="border-t border-white/10 backdrop-blur-md bg-black/20"
-      logoText="NexusAI"
-      columns={[
-        { title: "Products", items: [{ label: "Enterprise Hub", href: "#products" }] },
-        { title: "Company", items: [{ label: "Our Story", href: "#" }] },
-      ]}
-      copyrightText="© 2024 NexusAI. All rights reserved."
-    />
-  </div>
+        <div id="footer" data-section="footer">
+          <FooterLogoEmphasis
+            logoText="SonicWave"
+            columns={[
+              { items: [{ label: "Shop", href: "#products" }, { label: "Support", href: "#faq" }] },
+              { items: [{ label: "About Us" }, { label: "Careers" }] }
+            ]}
+          />
+        </div>
       </ReactLenis>
     </ThemeProvider>
   );
