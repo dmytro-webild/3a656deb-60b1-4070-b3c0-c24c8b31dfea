@@ -11,7 +11,7 @@ import MetricCardEleven from '@/components/sections/metrics/MetricCardEleven';
 import NavbarStyleFullscreen from '@/components/navbar/NavbarStyleFullscreen/NavbarStyleFullscreen';
 import ProductCardFour from '@/components/sections/product/ProductCardFour';
 import TestimonialCardThirteen from '@/components/sections/testimonial/TestimonialCardThirteen';
-import { Zap, Target, ShieldCheck, Headphones } from "lucide-react";
+import { Zap, Target, ShieldCheck } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -84,6 +84,8 @@ export default function LandingPage() {
         <div id="metrics" data-section="metrics">
           <MetricCardEleven
             animationType="blur-reveal"
+            textboxLayout="split"
+            useInvertedBackground={false}
             title="Proven Quality"
             description="Performance metrics that define the SonicWave standard."
             metrics={[
@@ -100,6 +102,7 @@ export default function LandingPage() {
             useInvertedBackground={true}
             showRating={true}
             title="Loved by Users"
+            description="What our community has to say about SonicWave."
             testimonials={[
               { id: "t1", name: "Alex R.", handle: "@audio_enthusiast", testimonial: "The clarity of these earbuds is unlike anything I've tried in this price range.", rating: 5, imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3DLpgx5paaLPP2HYTrAXqjr4UEt/uploaded-1778071691039-y41d3yta.png" },
             ]}
@@ -121,6 +124,7 @@ export default function LandingPage() {
 
         <div id="contact" data-section="contact">
           <ContactSplit
+            tag="Get Updates"
             title="Join the SonicWave Club"
             description="Get exclusive early access to product launches and special offers."
             background={{ variant: "gradient-bars" }}
